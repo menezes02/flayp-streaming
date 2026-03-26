@@ -8,6 +8,21 @@ Demo included in the repository:
 
 - [Watch the streaming demo](./streampromo.webm)
 
+## At A Glance
+
+```bash
+# image -> mp4 -> transport stream -> dockerized multicast
+./scripts/generate-ts.sh image assets/source.jpg
+./scripts/run-stream.sh
+docker stats flayp-streaming
+```
+
+Outputs:
+
+- `output/from-image.mp4`
+- `output/loop.ts`
+- UDP multicast stream on `239.10.10.11:1234`
+
 ## Project Summary
 
 Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
@@ -32,20 +47,6 @@ flowchart LR
     E --> F[Signage Player<br/>Screen or Endpoint]
 ```
 
-## Why This Project Matters
-
-This project demonstrates production-minded infrastructure work rather than tutorial-only media scripting:
-
-- Containerized deployment for repeatable setup across environments.
-- FFmpeg-based media processing for practical signage and streaming workflows.
-- Lightweight architecture that keeps runtime dependencies simple.
-- Operational focus on reliability, portability, and easy redeployment.
-- Clear relevance to Linux systems, media pipelines, and DevOps-style delivery.
-
-## Recruiter Snapshot
-
-Flayp Streaming shows hands-on experience with Dockerized media infrastructure, FFmpeg processing, Linux-based deployment, and practical service design. The emphasis is on building something small, stable, and usable in a real environment, not on overengineering a demo.
-
 ## Recruiter Highlights
 
 - Built a lightweight media delivery workflow using Docker, FFmpeg, and Linux shell automation.
@@ -63,30 +64,58 @@ Flayp Streaming is designed around a straightforward business need: deliver medi
 - Lightweight streaming environments where easy rollout and low maintenance matter.
 - Controlled Linux-based media delivery setups for testing, demos, or operational displays.
 
-## What It Does
+## Project Structure
 
-The remote setup works like this:
+```text
+flayp-streaming/
+├── assets/
+│   └── source.jpg
+├── scripts/
+│   ├── generate-ts.sh
+│   ├── image-to-video.sh
+│   └── run-stream.sh
+├── docker-compose.yml
+├── streampromo.webm
+└── README.md
+```
 
-1. A source asset is prepared on the host.
-2. FFmpeg converts that source into a loop-friendly MPEG-TS file.
-3. A Docker container based on `jrottenberg/ffmpeg:4.4-ubuntu` mounts that `.ts` file read-only.
-4. FFmpeg inside the container loops the file forever and multicasts it over UDP.
+Key files:
 
-Current container behavior:
+- `scripts/generate-ts.sh`: builds `output/loop.ts` from image or video input
+- `scripts/image-to-video.sh`: creates an MP4 from a single image
+- `scripts/run-stream.sh`: runs the Docker container and starts the multicast stream
+- `docker-compose.yml`: Compose-based runtime alternative
 
-- Container name: `flayp-streaming`
-- Image: `jrottenberg/ffmpeg:4.4-ubuntu`
-- Mounted file: `output/loop.ts` -> `/video.ts`
-- Output: `udp://239.10.10.11:1234?pkt_size=1316`
+## Show It Working
 
-## Project Layout
+Prepare and start the stream:
 
-- `assets/` holds your input media.
-- `output/` holds generated transport-stream files.
-- `scripts/generate-ts.sh` builds `output/loop.ts` from an image or MP4.
-- `scripts/image-to-video.sh` converts a single image into a standard MP4 file.
-- `scripts/run-stream.sh` starts the multicast Docker container.
-- `docker-compose.yml` runs the same stream through Compose.
+```bash
+./scripts/generate-ts.sh image assets/source.jpg
+./scripts/run-stream.sh
+```
+
+Verify the container:
+
+```bash
+docker ps --filter name=flayp-streaming
+docker stats flayp-streaming
+docker logs -f --tail 30 flayp-streaming
+```
+
+Typical generated files:
+
+```text
+output/
+├── from-image.mp4
+└── loop.ts
+```
+
+Typical runtime target:
+
+```text
+udp://239.10.10.11:1234?pkt_size=1316
+```
 
 ## Change The Image
 
@@ -169,16 +198,6 @@ After that, you can stream the MP4 through this project:
 - Video codec: `libx264`
 
 These defaults match the final remote setup more closely than the older experiments in shell history.
-
-## Streaming Approach Notes
-
-This project follows a simple and stable workflow:
-
-- First version: loop a single JPEG directly with FFmpeg.
-- Later version: convert an image to MP4 and stream that.
-- Final version: prebuild `loop.ts` and have Docker loop it with `-c copy`, which is simpler and more stable.
-
-This repo follows the final approach.
 
 ## Requirements
 
