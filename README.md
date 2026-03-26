@@ -8,6 +8,15 @@ It reflects real deployment work and a practical infrastructure approach focused
 
 Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
 
+## Supported Media
+
+Flayp Streaming supports both:
+
+- Still images such as JPG and PNG.
+- Video files such as MP4.
+
+An image can be converted into a short MP4 and then processed into the final transport-stream output. A video can go directly through the transport-stream generation workflow.
+
 ## Architecture
 
 ```mermaid
@@ -33,9 +42,22 @@ This project demonstrates production-minded infrastructure work rather than tuto
 
 Flayp Streaming shows hands-on experience with Dockerized media infrastructure, FFmpeg processing, Linux-based deployment, and practical service design. The emphasis is on building something small, stable, and usable in a real environment, not on overengineering a demo.
 
+## Recruiter Highlights
+
+- Built a lightweight media delivery workflow using Docker, FFmpeg, and Linux shell automation.
+- Structured the project around repeatable deployment, predictable runtime behavior, and operational simplicity.
+- Demonstrates practical infrastructure thinking across media processing, containerization, and service execution.
+
 ## Client Value
 
 Flayp Streaming is designed around a straightforward business need: deliver media reliably with minimal setup complexity. It reduces deployment friction by packaging the runtime inside Docker and keeps maintenance simple by separating media preparation from streaming.
+
+## Use Cases
+
+- Digital signage deployments that need simple media playback pipelines.
+- Internal display systems for offices, retail spaces, hospitality, or reception screens.
+- Lightweight streaming environments where easy rollout and low maintenance matter.
+- Controlled Linux-based media delivery setups for testing, demos, or operational displays.
 
 ## What It Does
 
