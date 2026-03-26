@@ -23,6 +23,29 @@ Outputs:
 - `output/loop.ts`
 - UDP multicast stream on `239.10.10.11:1234`
 
+## Real Command Example
+
+Convert a single image into MP4:
+
+```bash
+./scripts/image-to-video.sh assets/source.jpg output/from-image.mp4 3
+```
+
+Example result:
+
+```text
+frame=   75 fps= 53 q=-1.0 Lsize=      72kB time=00:00:02.88 bitrate= 203.9kbits/s speed=2.02x
+Created /home/felipe/Desktop/flayp-streaming/output/from-image.mp4
+```
+
+Generated file:
+
+```text
+$ ls -lh output
+total 72K
+-rw-rw-r-- 1 felipe felipe 72K Mar 26 17:07 from-image.mp4
+```
+
 ## Project Summary
 
 Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
@@ -101,6 +124,14 @@ Verify the container:
 docker ps --filter name=flayp-streaming
 docker stats flayp-streaming
 docker logs -f --tail 30 flayp-streaming
+```
+
+Typical verification flow:
+
+```text
+$ docker ps --filter name=flayp-streaming
+$ docker stats flayp-streaming
+$ docker logs -f --tail 30 flayp-streaming
 ```
 
 Typical generated files:

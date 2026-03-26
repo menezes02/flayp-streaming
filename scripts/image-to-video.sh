@@ -10,6 +10,8 @@ INPUT_IMAGE="$1"
 OUTPUT_MP4="$2"
 DURATION="${3:-10}"
 
+mkdir -p "$(dirname "$OUTPUT_MP4")"
+
 ffmpeg -y \
   -loop 1 \
   -i "$INPUT_IMAGE" \
