@@ -4,6 +4,10 @@ Flayp Streaming is a lightweight digital signage project built around FFmpeg and
 
 It reflects real deployment work and a practical infrastructure approach focused on stability, portability, and operational simplicity rather than tutorial-only code.
 
+Demo included in the repository:
+
+- [Watch the streaming demo](./streampromo.webm)
+
 ## Project Summary
 
 Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
@@ -27,12 +31,6 @@ flowchart LR
     D --> E[UDP Multicast<br/>239.10.10.11:1234]
     E --> F[Signage Player<br/>Screen or Endpoint]
 ```
-
-## Demo Video
-
-Project demo:
-
-- [Watch the streaming demo](./streampromo.webm)
 
 ## Why This Project Matters
 
