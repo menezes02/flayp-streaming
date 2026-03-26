@@ -1,0 +1,21 @@
+services:
+  flayp-streaming:
+    container_name: flayp-streaming
+    image: jrottenberg/ffmpeg:4.4-ubuntu
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./output/loop.ts:/video.ts:ro
+    command:
+      - -re
+      - -stream_loop
+      - "-1"
+      - -i
+      - /video.ts
+      - -c
+      - copy
+      - -mpegts_flags
+      - +resend_headers
+      - -f
+      - mpegts
+      - udp://239.10.10.11:1234?pkt_size=1316
