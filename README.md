@@ -28,6 +28,12 @@ flowchart LR
     E --> F[Signage Player<br/>Screen or Endpoint]
 ```
 
+## Demo Video
+
+Project demo:
+
+- [Watch the streaming demo](./streampromo.webm)
+
 ## Why This Project Matters
 
 This project demonstrates production-minded infrastructure work rather than tutorial-only media scripting:
