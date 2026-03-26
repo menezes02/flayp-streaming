@@ -8,6 +8,17 @@ It reflects real deployment work and a practical infrastructure approach focused
 
 Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Source Media<br/>Image or MP4] --> B[FFmpeg Processing<br/>Create loopable media]
+    B --> C[output/loop.ts<br/>MPEG-TS file]
+    C --> D[Docker Container<br/>FFmpeg runtime]
+    D --> E[UDP Multicast<br/>239.10.10.11:1234]
+    E --> F[Signage Player<br/>Screen or Endpoint]
+```
+
 ## Why This Project Matters
 
 This project demonstrates production-minded infrastructure work rather than tutorial-only media scripting:
