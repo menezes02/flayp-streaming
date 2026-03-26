@@ -6,7 +6,25 @@ It reflects real deployment work and a practical infrastructure approach focused
 
 ## Project Summary
 
-Flayp Streaming packages a media processing and delivery workflow into a small Dockerized setup that can be deployed quickly and run predictably. The project uses FFmpeg to prepare loop-friendly media and stream it over UDP multicast, making it suitable for lightweight signage and controlled media delivery scenarios.
+Flayp Streaming packages media preparation and delivery into a small, repeatable Linux workflow. It uses FFmpeg to convert image or video assets into a loop-friendly transport stream and runs the stream inside Docker for simple deployment, predictable behavior, and low operational overhead.
+
+## Why This Project Matters
+
+This project demonstrates production-minded infrastructure work rather than tutorial-only media scripting:
+
+- Containerized deployment for repeatable setup across environments.
+- FFmpeg-based media processing for practical signage and streaming workflows.
+- Lightweight architecture that keeps runtime dependencies simple.
+- Operational focus on reliability, portability, and easy redeployment.
+- Clear relevance to Linux systems, media pipelines, and DevOps-style delivery.
+
+## Recruiter Snapshot
+
+Flayp Streaming shows hands-on experience with Dockerized media infrastructure, FFmpeg processing, Linux-based deployment, and practical service design. The emphasis is on building something small, stable, and usable in a real environment, not on overengineering a demo.
+
+## Client Value
+
+Flayp Streaming is designed around a straightforward business need: deliver media reliably with minimal setup complexity. It reduces deployment friction by packaging the runtime inside Docker and keeps maintenance simple by separating media preparation from streaming.
 
 ## What It Does
 
@@ -29,6 +47,7 @@ Current container behavior:
 - `assets/` holds your input media.
 - `output/` holds generated transport-stream files.
 - `scripts/generate-ts.sh` builds `output/loop.ts` from an image or MP4.
+- `scripts/image-to-video.sh` converts a single image into a standard MP4 file.
 - `scripts/run-stream.sh` starts the multicast Docker container.
 - `docker-compose.yml` runs the same stream through Compose.
 
@@ -44,10 +63,15 @@ If you want to stream a different image:
 ./scripts/run-stream.sh
 ```
 
-The image is not changed inside the container. The container only reads the generated `output/loop.ts` file. So the correct workflow is:
+In image mode, the script now performs two steps automatically:
+
+1. Convert the image into `output/from-image.mp4`.
+2. Convert that MP4 into `output/loop.ts`.
+
+The container does not read the image directly. It reads the generated transport-stream file. The workflow is:
 
 1. Change the source image.
-2. Regenerate `output/loop.ts`.
+2. Regenerate the MP4 and TS outputs.
 3. Restart the streaming container.
 
 ## Change To A Video Instead
@@ -61,7 +85,15 @@ If you want to use an MP4 instead of a still image:
 
 ## Create A Video From A Single Image
 
-Yes, that is possible. A single image can be turned into a normal MP4 video with FFmpeg, then streamed like any other video file.
+Yes. A single image can be turned into a standard MP4 file, then streamed like any other video source.
+
+Use the helper script:
+
+```bash
+./scripts/image-to-video.sh assets/source.jpg output/from-image.mp4 10
+```
+
+This creates a 10-second MP4 from one image.
 
 Example:
 
@@ -121,6 +153,14 @@ This repo follows the final approach.
 ```bash
 mkdir -p output
 ./scripts/generate-ts.sh image assets/source.jpg
+./scripts/run-stream.sh
+```
+
+If you want to build the intermediate MP4 yourself first:
+
+```bash
+./scripts/image-to-video.sh assets/source.jpg output/from-image.mp4 10
+./scripts/generate-ts.sh video output/from-image.mp4
 ./scripts/run-stream.sh
 ```
 
